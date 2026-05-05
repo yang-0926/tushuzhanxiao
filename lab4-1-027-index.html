@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图书商城</title>
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/lab4-1-027-index.css">
+</head>
+<body>
+<!-- 登录弹窗 -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <div id="loginForm">
+      <h2>用户登录</h2>
+      <input type="text" id="loginUsername" placeholder="请输入用户名">
+      <input type="password" id="loginPassword" placeholder="请输入密码">
+      <button class="login-btn" onclick="handleLogin()">登录</button>
+      <p class="switch-tip">还没有账号？<a href="javascript:;" onclick="showRegister()">立即注册</a></p>
+    </div>
+    <div id="registerForm" style="display: none;">
+      <h2>用户注册</h2>
+      <input type="text" id="regUsername" placeholder="请设置用户名">
+      <input type="password" id="regPassword" placeholder="请设置密码">
+      <input type="password" id="regConfirmPwd" placeholder="请确认密码">
+      <button onclick="handleRegister()">注册</button>
+      <p class="switch-tip">已有账号？<a href="javascript:;" onclick="showLogin()">返回登录</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- 头部 -->
+<header class="header">
+  <div class="logo">图书商城</div>
+  <nav class="nav">
+    <ul>
+      <li><a href="#">首页</a></li>
+      <li><a href="#">图书分类</a></li>
+      <li><a href="#">热门推荐</a></li>
+      <li><a href="#">新书上市</a></li>
+    </ul>
+  </nav>
+  <div class="header-right">
+    <div class="icons">
+      <i class="fa-solid fa-magnifying-glass icon-btn"></i>
+      <i class="fa-solid fa-cart-shopping icon-btn"></i>
+    </div>
+    <span id="welcomeText" style="display: none;">欢迎，<span id="currentUser"></span></span>
+    <button id="loginBtn" onclick="openModal()">登录/注册</button>
+    <button id="logoutBtn" onclick="handleLogout()" style="display: none;">退出登录</button>
+  </div>
+</header>
+
+<!-- 主体 -->
+<div class="main">
+  <aside class="left-bar">
+    <h3>图书分类</h3>
+    <ul class="category">
+      <li><a href="#">计算机技术</a></li>
+      <li><a href="#">文学小说</a></li>
+      <li><a href="#">历史传记</a></li>
+      <li><a href="#">科普读物</a></li>
+      <li><a href="#">经济管理</a></li>
+    </ul>
+  </aside>
+
+  <section class="middle-bar">
+    <!-- 轮播图：从下向上滚动 -->
+    <div class="carousel">
+      <div class="carousel-inner">
+        <img src="./img/图片1.jpg" alt="轮播1">
+        <img src="./img/图片2.jpg" alt="轮播2">
+        <img src="./img/图片3.jpg" alt="轮播3">
+      </div>
+    </div>
+
+    <h3>图书展示</h3>
+    <div class="book-list">
+      <div class="book-item">
+        <img src="./img/HTML和css设计模式.jpg" alt="图书">
+        <div class="book-desc">HTML和CSS设计模式</div>
+      </div>
+      <div class="book-item">
+        <img src="./img/JavaScript高级程序设计.jpg" alt="图书">
+        <div class="book-desc">JavaScript高级程序设计</div>
+      </div>
+      <div class="book-item">
+        <img src="./img/python数据分析.jpg" alt="图书">
+        <div class="book-desc">Python数据分析</div>
+      </div>
+    </div>
+
+    <h3>热门推荐</h3>
+    <div class="hot-recommend">
+      <div class="hot-item">
+        <img src="./img/算法导论.jpg" alt="热门图书">
+        <p>算法导论</p>
+      </div>
+      <div class="hot-item">
+        <img src="./img/深入理解计算机系统.jpg" alt="热门图书">
+        <p>深入理解计算机系统</p>
+      </div>
+      <div class="hot-item">
+        <img src="./img/机器学习实战.jpg" alt="热门图书">
+        <p>机器学习实战</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="right-bar">
+    <div class="ad">
+      <img src="./img/图书展销.jpg" alt="广告">
+      <p>全场8折起<br>满100包邮</p>
+    </div>
+  </aside>
+</div>
+
+<script>
+window.onload = function() {
+  const user = localStorage.getItem('currentUser');
+  if (user) {
+    document.getElementById('welcomeText').style.display = 'inline';
+    document.getElementById('currentUser').innerText = user;
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'inline';
+  }
+};
+
+function openModal() {
+  document.getElementById('loginModal').style.display = 'flex';
+  showLogin();
+}
+document.getElementById('loginModal').onclick = function(e) {
+  if (e.target === this) this.style.display = 'none';
+};
+function showLogin() {
+  document.getElementById('loginForm').style.display = 'block';
+  document.getElementById('registerForm').style.display = 'none';
+}
+function showRegister() {
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('registerForm').style.display = 'block';
+}
+function handleRegister() {
+  const user = document.getElementById('regUsername').value.trim();
+  const pwd = document.getElementById('regPassword').value;
+  const cpwd = document.getElementById('regConfirmPwd').value;
+  if (!user || !pwd || !cpwd) return alert('请填写完整');
+  if (pwd !== cpwd) return alert('两次密码不一致');
+  const list = JSON.parse(localStorage.getItem('users') || '[]');
+  if (list.find(item => item.user === user)) return alert('用户名已存在');
+  list.push({ user, pwd });
+  localStorage.setItem('users', JSON.stringify(list));
+  alert('注册成功');
+  showLogin();
+}
+function handleLogin() {
+  const user = document.getElementById('loginUsername').value.trim();
+  const pwd = document.getElementById('loginPassword').value;
+  const list = JSON.parse(localStorage.getItem('users') || '[]');
+  const find = list.find(item => item.user === user && item.pwd === pwd);
+  if (!find) return alert('账号或密码错误');
+  localStorage.setItem('currentUser', user);
+  alert('登录成功');
+  document.getElementById('loginModal').style.display = 'none';
+  document.getElementById('welcomeText').style.display = 'inline';
+  document.getElementById('currentUser').innerText = user;
+  document.getElementById('loginBtn').style.display = 'none';
+  document.getElementById('logoutBtn').style.display = 'inline';
+}
+function handleLogout() {
+  localStorage.removeItem('currentUser');
+  alert('已退出登录');
+  document.getElementById('welcomeText').style.display = 'none';
+  document.getElementById('loginBtn').style.display = 'inline';
+  document.getElementById('logoutBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

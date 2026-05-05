@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  background: #f5f7fa;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* 头部 */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  background: #2c3e50;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 999;
+}
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+.nav ul {
+  display: flex;
+  gap: 30px;
+}
+.nav a:hover {
+  color: #3498db;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.icons {
+  display: flex;
+  gap: 12px;
+}
+.icon-btn {
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+/* 图标悬停旋转 */
+.icon-btn:hover {
+  transform: rotate(360deg);
+  color: #3498db;
+}
+.header-right button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #3498db;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 登录弹窗 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff;
+  width: 360px;
+  padding: 30px;
+  border-radius: 10px;
+}
+.modal-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+/* 登录按钮动画 */
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #3498db, #2980b9);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.login-btn:hover {
+  background: linear-gradient(90deg, #2980b9, #3498db);
+  transform: scale(1.05);
+}
+.switch-tip {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* 主体布局 */
+.main {
+  width: 1200px;
+  margin: 90px auto 30px;
+  display: flex;
+  gap: 20px;
+}
+
+/* 左侧 */
+.left-bar {
+  width: 220px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 25px;
+}
+.left-bar h3 {
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+.category li {
+  margin: 10px 0;
+}
+.category a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+.category a:hover {
+  background: #eef5ff;
+  color: #3498db;
+}
+
+/* 中间 */
+.middle-bar {
+  flex: 1;
+  background: #fff;
+  border-radius: 10px;
+  padding: 30px;
+}
+.middle-bar h3 {
+  margin: 25px 0 15px;
+  font-size: 18px;
+}
+
+/* 轮播图：从下向上 */
+.carousel {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.carousel-inner {
+  display: flex;
+  flex-direction: column;
+  animation: carousel 9s linear infinite;
+}
+.carousel-inner img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+@keyframes carousel {
+  0%   { transform: translateY(0); }
+  33%  { transform: translateY(-320px); }
+  66%  { transform: translateY(-640px); }
+  100% { transform: translateY(0); }
+}
+
+/* 图书展示 */
+.book-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.book-item {
+  width: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.book-item img {
+  height: 200px;
+  object-fit: cover;
+}
+.book-desc {
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* 热门图书动效：右移 + 放大 + 阴影加深 */
+.hot-recommend {
+  display: flex;
+  gap: 20px;
+}
+.hot-item {
+  flex: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.hot-item img {
+  height: 180px;
+  object-fit: cover;
+}
+.hot-item p {
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+}
+.hot-item:hover {
+  transform: translateX(8px) scale(1.08);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* 右侧 */
+.right-bar {
+  width: 240px;
+}
+.ad {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+.ad img {
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.ad p {
+  color: #e74c3c;
+  font-weight: bold;
+}
